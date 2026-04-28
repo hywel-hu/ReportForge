@@ -24,6 +24,7 @@ interface ElectronAPI {
   };
   app: {
     getDataPath: () => Promise<string>;
+    pickDirectory: () => Promise<string | null>;
     openInExplorer: (filePath: string) => Promise<void>;
     openFile: (filePath: string) => Promise<void>;
   };
