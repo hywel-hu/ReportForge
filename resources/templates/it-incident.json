@@ -1,0 +1,58 @@
+{
+  "id": "preset-it-incident",
+  "name": "IT故障处理报告",
+  "description": "适用于服务器故障、网络异常、系统宕机等IT事件",
+  "icon": "🖥️",
+  "category": "it",
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "sec-basic",
+      "title": "基本信息",
+      "layout": "form",
+      "fields": [
+        { "id": "f-title", "type": "text", "label": "故障标题", "required": true, "layout": { "width": "full", "order": 0 }, "placeholder": "简要描述故障现象" },
+        { "id": "f-level", "type": "select", "label": "严重等级", "required": true, "layout": { "width": "half", "order": 1 }, "options": [{ "label": "P0-紧急", "value": "p0" }, { "label": "P1-高", "value": "p1" }, { "label": "P2-中", "value": "p2" }, { "label": "P3-低", "value": "p3" }] },
+        { "id": "f-type", "type": "select", "label": "故障类型", "required": true, "layout": { "width": "half", "order": 2 }, "options": [{ "label": "服务器", "value": "server" }, { "label": "网络", "value": "network" }, { "label": "数据库", "value": "database" }, { "label": "应用服务", "value": "app" }, { "label": "安全事件", "value": "security" }] },
+        { "id": "f-discover-time", "type": "datetime", "label": "发现时间", "required": true, "layout": { "width": "half", "order": 3 } },
+        { "id": "f-reporter", "type": "person", "label": "报告人", "required": true, "layout": { "width": "half", "order": 4 } },
+        { "id": "f-affected", "type": "text", "label": "影响范围", "required": false, "layout": { "width": "full", "order": 5 }, "placeholder": "受影响的系统/用户/业务" }
+      ]
+    },
+    {
+      "id": "sec-analysis",
+      "title": "问题分析",
+      "layout": "wizard",
+      "fields": [
+        { "id": "f-phenomenon", "type": "richtext", "label": "故障现象描述", "required": true, "layout": { "width": "full", "order": 0 }, "placeholder": "详细描述故障的具体表现" },
+        { "id": "f-root-cause", "type": "richtext", "label": "根本原因分析", "required": true, "layout": { "width": "full", "order": 1 }, "placeholder": "分析故障的根本原因" },
+        { "id": "f-timeline", "type": "richtext", "label": "故障时间线", "required": false, "layout": { "width": "full", "order": 2 }, "placeholder": "按时间顺序记录关键节点" }
+      ]
+    },
+    {
+      "id": "sec-action",
+      "title": "处理步骤",
+      "layout": "wizard",
+      "fields": [
+        { "id": "f-handler", "type": "person", "label": "处理人", "required": true, "layout": { "width": "half", "order": 0 } },
+        { "id": "f-start-time", "type": "datetime", "label": "开始处理时间", "required": true, "layout": { "width": "half", "order": 1 } },
+        { "id": "f-end-time", "type": "datetime", "label": "恢复时间", "required": false, "layout": { "width": "half", "order": 2 } },
+        { "id": "f-duration", "type": "text", "label": "故障持续时长", "required": false, "layout": { "width": "half", "order": 3 }, "placeholder": "如：2小时30分钟" },
+        { "id": "f-steps", "type": "richtext", "label": "详细处理步骤", "required": true, "layout": { "width": "full", "order": 4 }, "placeholder": "逐步记录处理过程" }
+      ]
+    },
+    {
+      "id": "sec-result",
+      "title": "结果与建议",
+      "layout": "form",
+      "fields": [
+        { "id": "f-result", "type": "select", "label": "处理结果", "required": true, "layout": { "width": "half", "order": 0 }, "options": [{ "label": "已恢复", "value": "resolved" }, { "label": "部分恢复", "value": "partial" }, { "label": "未恢复", "value": "unresolved" }, { "label": "临时方案", "value": "workaround" }] },
+        { "id": "f-verification", "type": "richtext", "label": "验证结果", "required": false, "layout": { "width": "full", "order": 1 }, "placeholder": "描述恢复后的验证情况" },
+        { "id": "f-prevention", "type": "richtext", "label": "预防措施建议", "required": false, "layout": { "width": "full", "order": 2 }, "placeholder": "为防止类似故障再次发生提出的建议" },
+        { "id": "f-attachment", "type": "file", "label": "附件", "required": false, "layout": { "width": "full", "order": 3 } }
+      ]
+    }
+  ],
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

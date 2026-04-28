@@ -1,0 +1,96 @@
+name: AI Iteration
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: ai-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-iterate:
+    if: github.event.label.name == 'ai-iterate'
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Get issue details
+        id: issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $issue = gh issue view ${{ github.event.issue.number }} --json title,body,labels | ConvertFrom-Json
+          $hasFeature = $issue.labels.name -contains "feature"
+          if (-not $hasFeature) {
+            echo "Issue does not have 'feature' label, skipping."
+            echo "skip=true" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          echo "skip=false" >> $env:GITHUB_OUTPUT
+          @"
+          # Feature Request: $($issue.title)
+
+          Issue #${{ github.event.issue.number }}
+
+          $($issue.body)
+          "@ | Out-File -FilePath issue-context.md -Encoding utf8
+
+      - name: Create feature branch and draft PR with Claude Code
+        if: steps.issue.outputs.skip != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $branchName = "ai-feature/issue-${{ github.event.issue.number }}"
+          git checkout -b $branchName
+
+          claude --dangerously-skip-permissions --print @"
+          You are working on ReportForge, a Chinese-language Electron + React + Zustand desktop app for generating incident handling reports.
+
+          Read the feature request in issue-context.md. Then:
+          1. Read CLAUDE.md to understand the project architecture
+          2. Plan the implementation, considering the existing code patterns and conventions
+          3. Implement the feature following existing code patterns
+          4. Ensure all UI text is in Simplified Chinese (this is a Chinese-language app)
+          5. Run 'npm run typecheck' to verify compilation
+          6. Commit with message 'feat: #${{ github.event.issue.number }} - [brief description]'
+          7. Push the branch and create a DRAFT pull request with title 'feat: #${{ github.event.issue.number }} - [brief description]'
+
+          Important:
+          - Follow existing code patterns (see CLAUDE.md for conventions)
+          - All user-facing text must be in Simplified Chinese
+          - Do NOT add new npm dependencies without explicit need
+          - Keep the implementation focused on the requested feature
+          - If the feature is too large or ambiguous, add a comment to the issue asking for clarification instead of implementing
+          "@ --allowedTools "Read,Edit,Write,Bash(git *),Bash(npm run *),Bash(npx tsc *),Bash(gh *)" --max-turns 50
+
+      - name: Comment on issue
+        if: always() && steps.issue.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $pr = gh pr list --head "ai-feature/issue-${{ github.event.issue.number }}" --json number -q ".[0].number" 2>$null
+          if ($pr) {
+            gh issue comment ${{ github.event.issue.number }} --body "An automated implementation has been proposed in draft PR #$pr. Please review and refine as needed."
+          } else {
+            gh issue comment ${{ github.event.issue.number }} --body "The automated implementation was unable to produce a solution. Manual implementation may be needed."
+          }

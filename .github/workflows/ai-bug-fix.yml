@@ -1,0 +1,94 @@
+name: AI Bug Fix
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: ai-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  auto-fix:
+    if: github.event.label.name == 'ai-fix'
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Get issue details
+        id: issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $issue = gh issue view ${{ github.event.issue.number }} --json title,body,labels | ConvertFrom-Json
+          $hasBug = $issue.labels.name -contains "bug"
+          if (-not $hasBug) {
+            echo "Issue does not have 'bug' label, skipping."
+            echo "skip=true" >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          echo "skip=false" >> $env:GITHUB_OUTPUT
+          @"
+          # Bug Report: $($issue.title)
+
+          Issue #${{ github.event.issue.number }}
+
+          $($issue.body)
+          "@ | Out-File -FilePath issue-context.md -Encoding utf8
+
+      - name: Create bug fix branch and PR with Claude Code
+        if: steps.issue.outputs.skip != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $branchName = "ai-fix/issue-${{ github.event.issue.number }}"
+          git checkout -b $branchName
+
+          claude --dangerously-skip-permissions --print @"
+          You are working on ReportForge, a Chinese-language Electron + React + Zustand desktop app for generating incident handling reports.
+
+          Read the bug report in issue-context.md. Then:
+          1. Read CLAUDE.md to understand the project architecture
+          2. Identify the root cause of the bug by exploring the relevant code files
+          3. Implement a minimal, targeted fix
+          4. Verify the fix by running: npm run typecheck
+          5. If typecheck passes, commit the fix with message 'fix: resolve #${{ github.event.issue.number }} - [brief description]'
+          6. Push the branch and create a pull request with title 'fix: #${{ github.event.issue.number }} - [brief description]' and body describing the fix
+
+          Important:
+          - Do NOT modify package.json or package-lock.json unless the bug is specifically about dependencies
+          - Keep changes minimal and focused on the bug
+          - Do NOT add new dependencies
+          - If you cannot determine the fix with confidence, add a comment to the issue explaining what you found and do NOT create a PR
+          "@ --allowedTools "Read,Edit,Write,Bash(git *),Bash(npm run *),Bash(npx tsc *),Bash(gh *)" --max-turns 30
+
+      - name: Comment on issue
+        if: always() && steps.issue.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $pr = gh pr list --head "ai-fix/issue-${{ github.event.issue.number }}" --json number -q ".[0].number" 2>$null
+          if ($pr) {
+            gh issue comment ${{ github.event.issue.number }} --body "An automated fix has been proposed in PR #$pr. Please review."
+          } else {
+            gh issue comment ${{ github.event.issue.number }} --body "The automated fix attempt was unable to produce a working solution. Manual investigation may be needed."
+          }

@@ -1,0 +1,60 @@
+{
+  "id": "preset-bug-fix",
+  "name": "Bug修复报告",
+  "description": "适用于软件缺陷发现、定位、修复和验证的完整记录",
+  "icon": "🐛",
+  "category": "bug",
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "sec-basic",
+      "title": "缺陷基本信息",
+      "layout": "form",
+      "fields": [
+        { "id": "f-title", "type": "text", "label": "Bug标题", "required": true, "layout": { "width": "full", "order": 0 }, "placeholder": "简要描述问题" },
+        { "id": "f-severity", "type": "select", "label": "严重程度", "required": true, "layout": { "width": "half", "order": 1 }, "options": [{ "label": "致命", "value": "fatal" }, { "label": "严重", "value": "critical" }, { "label": "一般", "value": "major" }, { "label": "轻微", "value": "minor" }, { "label": "建议", "value": "suggestion" }] },
+        { "id": "f-priority", "type": "select", "label": "优先级", "required": true, "layout": { "width": "half", "order": 2 }, "options": [{ "label": "紧急", "value": "urgent" }, { "label": "高", "value": "high" }, { "label": "中", "value": "medium" }, { "label": "低", "value": "low" }] },
+        { "id": "f-module", "type": "text", "label": "所属模块", "required": true, "layout": { "width": "half", "order": 3 }, "placeholder": "如：用户认证模块" },
+        { "id": "f-reporter", "type": "person", "label": "报告人", "required": true, "layout": { "width": "half", "order": 4 } },
+        { "id": "f-report-date", "type": "date", "label": "报告日期", "required": true, "layout": { "width": "half", "order": 5 } },
+        { "id": "f-environment", "type": "text", "label": "运行环境", "required": false, "layout": { "width": "half", "order": 6 }, "placeholder": "如：Chrome 120 / Windows 11" }
+      ]
+    },
+    {
+      "id": "sec-reproduce",
+      "title": "复现步骤",
+      "layout": "wizard",
+      "fields": [
+        { "id": "f-precondition", "type": "richtext", "label": "前置条件", "required": false, "layout": { "width": "full", "order": 0 }, "placeholder": "复现前需要满足的条件" },
+        { "id": "f-steps", "type": "richtext", "label": "复现步骤", "required": true, "layout": { "width": "full", "order": 1 }, "placeholder": "1. 打开...\n2. 点击...\n3. 输入..." },
+        { "id": "f-expected", "type": "richtext", "label": "预期结果", "required": true, "layout": { "width": "full", "order": 2 } },
+        { "id": "f-actual", "type": "richtext", "label": "实际结果", "required": true, "layout": { "width": "full", "order": 3 } }
+      ]
+    },
+    {
+      "id": "sec-fix",
+      "title": "修复过程",
+      "layout": "wizard",
+      "fields": [
+        { "id": "f-assignee", "type": "person", "label": "修复人", "required": true, "layout": { "width": "half", "order": 0 } },
+        { "id": "f-fix-date", "type": "date", "label": "修复日期", "required": true, "layout": { "width": "half", "order": 1 } },
+        { "id": "f-root-cause", "type": "richtext", "label": "根因分析", "required": true, "layout": { "width": "full", "order": 2 } },
+        { "id": "f-solution", "type": "richtext", "label": "修复方案", "required": true, "layout": { "width": "full", "order": 3 } },
+        { "id": "f-code-change", "type": "textarea", "label": "代码变更摘要", "required": false, "layout": { "width": "full", "order": 4 }, "placeholder": "主要改动的文件和逻辑" }
+      ]
+    },
+    {
+      "id": "sec-verify",
+      "title": "验证与总结",
+      "layout": "form",
+      "fields": [
+        { "id": "f-verify-result", "type": "select", "label": "验证结果", "required": true, "layout": { "width": "half", "order": 0 }, "options": [{ "label": "验证通过", "value": "pass" }, { "label": "验证不通过", "value": "fail" }, { "label": "待验证", "value": "pending" }] },
+        { "id": "f-verifier", "type": "person", "label": "验证人", "required": false, "layout": { "width": "half", "order": 1 } },
+        { "id": "f-regression", "type": "select", "label": "回归风险", "required": false, "layout": { "width": "half", "order": 2 }, "options": [{ "label": "无风险", "value": "none" }, { "label": "低风险", "value": "low" }, { "label": "中风险", "value": "medium" }, { "label": "高风险", "value": "high" }] },
+        { "id": "f-note", "type": "textarea", "label": "备注", "required": false, "layout": { "width": "full", "order": 3 } }
+      ]
+    }
+  ],
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

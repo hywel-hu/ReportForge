@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReportForge 用户使用手册</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --primary-light: #dbeafe;
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-secondary: #64748b;
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --code-bg: #1e293b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, "Microsoft YaHei", "Segoe UI", sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* 封面 */
+  .cover {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+    color: white;
+    padding: 80px 40px;
+    text-align: center;
+    min-height: 50vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .cover-logo {
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .cover .subtitle {
+    font-size: 18px;
+    opacity: 0.85;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+  .cover .meta {
+    font-size: 14px;
+    opacity: 0.6;
+  }
+
+  /* 主内容区 */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* 目录 */
+  .toc {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 36px;
+    margin-bottom: 48px;
+  }
+  .toc h2 {
+    font-size: 18px;
+    color: var(--primary-dark);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+  }
+  .toc ol li {
+    counter-increment: toc;
+    padding: 6px 0;
+  }
+  .toc ol li::before {
+    content: counter(toc) ".";
+    color: var(--primary);
+    font-weight: 600;
+    margin-right: 10px;
+    min-width: 24px;
+    display: inline-block;
+  }
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .toc a:hover {
+    color: var(--primary);
+  }
+
+  /* 章节 */
+  .chapter {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin-bottom: 32px;
+  }
+  .chapter h2 {
+    font-size: 22px;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .chapter h2 .ch-num {
+    background: var(--primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .chapter h3 {
+    font-size: 17px;
+    color: var(--primary);
+    margin: 24px 0 12px;
+    padding-left: 12px;
+    border-left: 3px solid var(--primary);
+  }
+  .chapter h4 {
+    font-size: 15px;
+    color: var(--text);
+    margin: 16px 0 8px;
+    font-weight: 600;
+  }
+
+  .chapter p {
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  /* 列表 */
+  .chapter ul, .chapter ol {
+    margin: 8px 0 16px 24px;
+  }
+  .chapter li {
+    margin-bottom: 6px;
+  }
+
+  /* 提示框 */
+  .tip {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tip-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tip-info {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+  }
+  .tip-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+  }
+  .tip-warning {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+  }
+
+  /* 步骤流程 */
+  .steps {
+    margin: 16px 0;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 12px 16px 12px 48px;
+    margin-bottom: 8px;
+    background: var(--surface);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    background: var(--primary);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* 代码/快捷键 */
+  kbd {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-family: "Cascadia Code", "Consolas", monospace;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--primary-dark);
+    box-shadow: 0 1px 0 var(--border);
+  }
+
+  code {
+    font-family: "Cascadia Code", "Consolas", monospace;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--primary-dark);
+  }
+
+  /* 表格 */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  .data-table th {
+    background: var(--surface);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border);
+    font-size: 13px;
+  }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* 字段类型卡片 */
+  .field-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+  .field-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .field-card .icon {
+    font-size: 22px;
+  }
+  .field-card .label {
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .field-card .desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  /* 截图占位 */
+  .screenshot {
+    background: #f1f5f9;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-secondary);
+    margin: 16px 0;
+    font-size: 14px;
+  }
+
+  /* 流程图 */
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+  }
+  .flow-step {
+    background: var(--primary);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .flow-arrow {
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  /* 页脚 */
+  .footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  @media print {
+    .cover { min-height: auto; padding: 40px; }
+    .chapter { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+  <div class="cover-logo">📋</div>
+  <h1>ReportForge</h1>
+  <div class="subtitle">问题处理报告生成器 · 用户使用手册</div>
+  <div class="meta">版本 1.0.0 &nbsp;|&nbsp; 2026年4月</div>
+</div>
+
+<!-- 正文 -->
+<div class="container">
+
+<!-- 目录 -->
+<div class="toc">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#ch1">产品简介</a></li>
+    <li><a href="#ch2">安装与启动</a></li>
+    <li><a href="#ch3">快速开始 — 5分钟创建第一份报告</a></li>
+    <li><a href="#ch4">首页仪表盘</a></li>
+    <li><a href="#ch5">模板管理</a></li>
+    <li><a href="#ch6">可视化模板设计器</a></li>
+    <li><a href="#ch7">报告编辑器</a></li>
+    <li><a href="#ch8">报告预览与导出</a></li>
+    <li><a href="#ch9">字段类型参考</a></li>
+    <li><a href="#ch10">快捷键</a></li>
+    <li><a href="#ch11">数据存储与备份</a></li>
+    <li><a href="#ch12">常见问题</a></li>
+  </ol>
+</div>
+
+<!-- 第1章 -->
+<div class="chapter" id="ch1">
+  <h2><span class="ch-num">1</span> 产品简介</h2>
+
+  <p>ReportForge 是一款通用型问题处理报告生成器，帮助您快速、规范地创建各类问题处理报告。</p>
+
+  <h3>核心特性</h3>
+  <ul>
+    <li><strong>可视化模板设计</strong> — 拖拽式设计报告模板，无需编程即可自定义字段和布局</li>
+    <li><strong>混合编辑模式</strong> — 表单模式高效填写，向导模式逐步引导，按需切换</li>
+    <li><strong>多格式导出</strong> — 一键导出 PDF、Word(docx)、HTML，满足不同分发需求</li>
+    <li><strong>预置模板</strong> — 内置 IT故障处理、Bug修复、客服工单 三大常见模板，开箱即用</li>
+    <li><strong>本地存储</strong> — 所有数据保存在本地，无需联网，保障信息安全</li>
+  </ul>
+
+  <h3>适用场景</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>场景</th><th>典型用途</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>IT运维</td><td>服务器故障、网络异常、系统宕机处置报告</td></tr>
+      <tr><td>软件开发</td><td>Bug定位与修复记录、缺陷追踪报告</td></tr>
+      <tr><td>客户服务</td><td>客户投诉处理、售后问题记录、服务工单</td></tr>
+      <tr><td>项目管理</td><td>风险事件处置、需求变更记录</td></tr>
+      <tr><td>自定义</td><td>任何需要结构化记录的问题处理流程</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 第2章 -->
+<div class="chapter" id="ch2">
+  <h2><span class="ch-num">2</span> 安装与启动</h2>
+
+  <h3>系统要求</h3>
+  <ul>
+    <li>操作系统：Windows 10 / 11（64位）</li>
+    <li>磁盘空间：约 200MB</li>
+    <li>无需网络连接</li>
+  </ul>
+
+  <h3>安装步骤</h3>
+  <ol class="steps">
+    <li>双击 <code>ReportForge Setup 1.0.0.exe</code> 安装程序</li>
+    <li>安装程序将自动完成安装，桌面生成 ReportForge 快捷方式</li>
+    <li>双击桌面图标启动应用</li>
+  </ol>
+
+  <div class="tip tip-info">
+    <span class="tip-icon">ℹ️</span>
+    <div>安装过程中如出现 Windows 智能屏幕提示"未识别的应用"，点击<strong>"更多信息"</strong> → <strong>"仍要运行"</strong>即可。这是因为应用未购买代码签名证书，不影响安全性。</div>
+  </div>
+
+  <h3>免安装运行</h3>
+  <p>如不想安装，可直接运行解压版目录中的 <code>ReportForge.exe</code>，功能完全一致。</p>
+</div>
+
+<!-- 第3章 -->
+<div class="chapter" id="ch3">
+  <h2><span class="ch-num">3</span> 快速开始 — 5分钟创建第一份报告</h2>
+
+  <div class="flow">
+    <div class="flow-step">选择模板</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">填写内容</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">预览确认</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">导出报告</div>
+  </div>
+
+  <ol class="steps">
+    <li><strong>启动应用</strong> — 在首页的"快速新建报告"区域，点击任一预置模板卡片（如"IT故障处理报告"）</li>
+    <li><strong>填写内容</strong> — 按字段逐项输入信息。可点击顶部<strong>"向导模式"</strong>切换为分步骤引导填写</li>
+    <li><strong>保存</strong> — 内容会自动保存，也可点击<strong>"保存"</strong>按钮手动保存</li>
+    <li><strong>预览</strong> — 点击<strong>"预览"</strong>按钮查看最终报告效果</li>
+    <li><strong>导出</strong> — 在预览页点击<strong>"导出"</strong>，选择格式（PDF/Word/HTML），点击导出即可</li>
+  </ol>
+
+  <div class="tip tip-success">
+    <span class="tip-icon">✅</span>
+    <div>报告数据会自动保存到本地，关闭应用后下次打开仍可继续编辑。</div>
+  </div>
+</div>
+
+<!-- 第4章 -->
+<div class="chapter" id="ch4">
+  <h2><span class="ch-num">4</span> 首页仪表盘</h2>
+
+  <p>启动应用后默认进入首页，包含以下区域：</p>
+
+  <h3>统计概览</h3>
+  <p>顶部三个统计卡片实时显示：</p>
+  <ul>
+    <li><strong>总报告数</strong> — 所有报告的总数量</li>
+    <li><strong>草稿中</strong> — 状态为"草稿"的报告数量</li>
+    <li><strong>已完成</strong> — 状态为"已完成"的报告数量</li>
+  </ul>
+
+  <h3>快速新建报告</h3>
+  <p>以卡片形式展示所有可用模板。点击模板卡片即刻创建新报告。点击<strong>"+ 设计新模板"</strong>可进入模板设计器。</p>
+
+  <h3>最近报告</h3>
+  <p>以表格形式展示最近编辑的5份报告，包括标题、状态、更新时间。点击<strong>"编辑"</strong>可继续填写。</p>
+
+  <h3>报告状态说明</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>状态</th><th>颜色</th><th>含义</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>草稿</td><td style="color:#d97706">黄色</td><td>正在编辑中，尚未完成</td></tr>
+      <tr><td>审核中</td><td style="color:#2563eb">蓝色</td><td>已提交等待审核</td></tr>
+      <tr><td>已完成</td><td style="color:#16a34a">绿色</td><td>报告已完成</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 第5章 -->
+<div class="chapter" id="ch5">
+  <h2><span class="ch-num">5</span> 模板管理</h2>
+
+  <p>点击侧边栏<strong>"模板管理"</strong>进入模板列表页面。</p>
+
+  <h3>模板列表</h3>
+  <p>以卡片形式展示所有模板，每个卡片显示：</p>
+  <ul>
+    <li>模板名称和描述</li>
+    <li>分类标签（IT运维/缺陷追踪/客服工单/自定义）</li>
+    <li>区块数量和字段数量</li>
+    <li>操作按钮：<strong>编辑</strong>、<strong>新建报告</strong>、<strong>删除</strong></li>
+  </ul>
+
+  <h3>预置模板</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>模板名称</th><th>区块数</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>🖥️ IT故障处理报告</td><td>4个</td><td>基本信息 → 问题分析 → 处理步骤 → 结果与建议</td></tr>
+      <tr><td>🐛 Bug修复报告</td><td>4个</td><td>缺陷信息 → 复现步骤 → 修复过程 → 验证总结</td></tr>
+      <tr><td>🎧 客服工单处理报告</td><td>5个</td><td>工单信息 → 客户信息 → 问题详情 → 处理记录 → 处理结果</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip tip-warning">
+    <span class="tip-icon">⚠️</span>
+    <div>删除模板不会自动删除使用该模板创建的报告，但已有报告将无法再编辑模板关联的字段。</div>
+  </div>
+</div>
+
+<!-- 第6章 -->
+<div class="chapter" id="ch6">
+  <h2><span class="ch-num">6</span> 可视化模板设计器</h2>
+
+  <p>模板设计器是 ReportForge 的核心功能，让您通过可视化操作创建自定义报告模板。</p>
+
+  <h3>设计器布局</h3>
+  <p>设计器分为三个区域：</p>
+  <table class="data-table">
+    <thead>
+      <tr><th>区域</th><th>位置</th><th>功能</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>字段面板</td><td>左侧</td><td>12种字段类型，可拖拽或点击添加</td></tr>
+      <tr><td>设计画布</td><td>中间</td><td>模板预览与字段排列，支持排序和删除</td></tr>
+      <tr><td>属性配置</td><td>右侧</td><td>选中字段后编辑标签、宽度、必填等属性</td></tr>
+    </tbody>
+  </table>
+
+  <h3>创建新模板</h3>
+  <ol class="steps">
+    <li>在模板管理页点击<strong>"+ 新建模板"</strong>，或在首页点击<strong>"+ 设计新模板"</strong></li>
+    <li>填写模板基本信息：名称、图标、描述、分类</li>
+    <li>点击左侧字段面板中的字段类型（或拖拽到画布区域）添加字段</li>
+    <li>点击画布中的字段，在右侧属性面板配置详细属性</li>
+    <li>使用<strong>↑ ↓</strong>按钮调整字段顺序</li>
+    <li>点击<strong>"保存模板"</strong>完成创建</li>
+  </ol>
+
+  <h3>区块（Section）管理</h3>
+  <p>模板由一个或多个区块组成，每个区块是一组相关字段的集合。</p>
+  <ul>
+    <li><strong>添加区块</strong> — 点击画布上方的<strong>"+ 添加区块"</strong>按钮</li>
+    <li><strong>删除区块</strong> — 点击区块标签上的 <strong>×</strong> 按钮（至少保留1个区块）</li>
+    <li><strong>切换区块</strong> — 点击区块标签切换当前编辑的区块</li>
+    <li><strong>编辑模式</strong> — 每个区块可独立设置为<strong>表单模式</strong>或<strong>向导模式</strong>，决定报告编辑时该区块的展示方式</li>
+  </ul>
+
+  <h3>字段属性配置</h3>
+  <p>点击画布中的字段后，右侧属性面板可配置：</p>
+  <table class="data-table">
+    <thead>
+      <tr><th>属性</th><th>说明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>标签名称</td><td>字段的显示名称，如"故障标题"、"处理人"</td></tr>
+      <tr><td>占位提示</td><td>输入框内的提示文字，引导用户填写</td></tr>
+      <tr><td>宽度</td><td>字段在表单中的布局宽度：整行 / 半行 / 三分之一</td></tr>
+      <tr><td>必填字段</td><td>勾选后该字段为必填项</td></tr>
+      <tr><td>默认值</td><td>创建报告时自动填入的值</td></tr>
+      <tr><td>选项列表</td><td>仅下拉选择/多选类型，定义可选项目</td></tr>
+  </table>
+
+  <h3>添加选项（下拉选择/多选）</h3>
+  <ol class="steps">
+    <li>选中下拉选择或多选类型的字段</li>
+    <li>在右侧属性面板的"选项列表"区域，在输入框中输入选项名称</li>
+    <li>按 <kbd>Enter</kbd> 或点击 <strong>+</strong> 按钮添加</li>
+    <li>点击选项旁的 <strong>×</strong> 可删除该选项</li>
+  </ol>
+</div>
+
+<!-- 第7章 -->
+<div class="chapter" id="ch7">
+  <h2><span class="ch-num">7</span> 报告编辑器</h2>
+
+  <p>报告编辑器是填写报告内容的核心界面，支持两种编辑模式。</p>
+
+  <h3>表单模式</h3>
+  <p>所有区块同时显示在页面上，适合快速浏览和填写。字段按模板定义的宽度布局，可以随意在任意字段间跳转。</p>
+
+  <h3>向导模式</h3>
+  <p>按区块分步骤展示，每次只显示一个区块的内容。顶部显示进度条，底部有"上一步/下一步"按钮。</p>
+  <ul>
+    <li><strong>进度条</strong> — 显示当前步骤和区块标题，可点击直接跳转</li>
+    <li><strong>已完成步骤</strong> — 显示绿色 ✓ 标记</li>
+    <li><strong>最后一步</strong> — 显示"提交报告"按钮</li>
+  </ul>
+
+  <div class="tip tip-info">
+    <span class="tip-icon">💡</span>
+    <div>模式切换不会丢失已填写的数据，可随时在两种模式间自由切换。</div>
+  </div>
+
+  <h3>自动保存</h3>
+  <p>编辑器内置自动保存机制。每次修改字段内容后，2秒内自动保存草稿。顶部状态栏会显示"已保存"或"保存中..."。</p>
+
+  <h3>报告标题</h3>
+  <p>顶部工具栏可直接编辑报告标题，默认标题为"<模板名称> - <当前日期>"。</p>
+
+  <h3>完成报告</h3>
+  <p>填写完成后，点击<strong>"完成"</strong>按钮将报告状态变更为"已完成"。此操作不可撤销，请确认内容无误后再点击。</p>
+</div>
+
+<!-- 第8章 -->
+<div class="chapter" id="ch8">
+  <h2><span class="ch-num">8</span> 报告预览与导出</h2>
+
+  <h3>报告预览</h3>
+  <p>在报告编辑器点击<strong>"预览"</strong>按钮，进入预览页面。预览页面以A4纸样式展示最终报告效果，包含：</p>
+  <ul>
+    <li>报告标题和生成时间</li>
+    <li>各区块标题和字段内容</li>
+    <li>页脚标注</li>
+  </ul>
+
+  <h3>导出报告</h3>
+  <p>在预览页点击<strong>"导出"</strong>按钮，打开导出对话框：</p>
+
+  <ol class="steps">
+    <li>选择导出格式：
+      <ul>
+        <li><strong>📄 PDF</strong> — 适合打印和正式分发，A4纸张格式</li>
+        <li><strong>📝 Word (docx)</strong> — 可在Office/WPS中编辑，方便后续修改</li>
+        <li><strong>🌐 HTML</strong> — 网页格式，可用浏览器打开查看</li>
+      </ul>
+    </li>
+    <li>点击<strong>"导出"</strong>按钮</li>
+    <li>导出成功后显示文件路径，点击<strong>"打开所在文件夹"</strong>查看导出文件</li>
+  </ol>
+
+  <h3>导出格式对比</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>格式</th><th>可编辑</th><th>适合场景</th><th>文件大小</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PDF</td><td>否</td><td>正式分发、归档、打印</td><td>较小</td></tr>
+      <tr><td>Word</td><td>是</td><td>需要协作修改、添加批注</td><td>中等</td></tr>
+      <tr><td>HTML</td><td>是</td><td>在线分享、邮件发送</td><td>最小</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip tip-warning">
+    <span class="tip-icon">⚠️</span>
+    <div>导出文件保存在应用数据目录的 <code>exports</code> 文件夹中。如需保存到其他位置，请在文件管理器中复制。</div>
+  </div>
+</div>
+
+<!-- 第9章 -->
+<div class="chapter" id="ch9">
+  <h2><span class="ch-num">9</span> 字段类型参考</h2>
+
+  <p>模板设计器支持以下12种字段类型：</p>
+
+  <div class="field-grid">
+    <div class="field-card"><span class="icon">📝</span><div><div class="label">单行文本</div><div class="desc">短文本输入</div></div></div>
+    <div class="field-card"><span class="icon">📄</span><div><div class="label">多行文本</div><div class="desc">长文本输入</div></div></div>
+    <div class="field-card"><span class="icon">📋</span><div><div class="label">下拉选择</div><div class="desc">单选下拉框</div></div></div>
+    <div class="field-card"><span class="icon">☑️</span><div><div class="label">多选</div><div class="desc">复选框多选</div></div></div>
+    <div class="field-card"><span class="icon">📅</span><div><div class="label">日期</div><div class="desc">日期选择器</div></div></div>
+    <div class="field-card"><span class="icon">🕐</span><div><div class="label">日期时间</div><div class="desc">日期+时间选择</div></div></div>
+    <div class="field-card"><span class="icon">🔢</span><div><div class="label">数字</div><div class="desc">数值输入</div></div></div>
+    <div class="field-card"><span class="icon">👤</span><div><div class="label">人员</div><div class="desc">人员姓名</div></div></div>
+    <div class="field-card"><span class="icon">✏️</span><div><div class="label">富文本</div><div class="desc">多行带格式</div></div></div>
+    <div class="field-card"><span class="icon">✅</span><div><div class="label">检查清单</div><div class="desc">逐项勾选</div></div></div>
+    <div class="field-card"><span class="icon">📎</span><div><div class="label">附件</div><div class="desc">文件上传</div></div></div>
+    <div class="field-card"><span class="icon">📊</span><div><div class="label">表格</div><div class="desc">结构化表格</div></div></div>
+  </div>
+
+  <h3>各字段详细说明</h3>
+
+  <h4>单行文本</h4>
+  <p>适用于简短文本输入，如标题、编号、简要描述。报告编辑时显示为单行输入框。</p>
+
+  <h4>多行文本 / 富文本</h4>
+  <p>适用于较长的文字内容，如详细描述、分析说明。显示为多行文本区域，支持自动扩展高度。</p>
+
+  <h4>下拉选择</h4>
+  <p>适用于从预定义选项中单选，如严重等级（P0/P1/P2/P3）。需在设计器中配置选项列表。</p>
+
+  <h4>多选</h4>
+  <p>适用于从预定义选项中多选，以复选框形式展示。如影响范围可同时勾选多个系统。</p>
+
+  <h4>日期 / 日期时间</h4>
+  <p>适用于时间相关字段。日期类型仅选择日期；日期时间类型包含日期和时间。使用系统原生日期选择器。</p>
+
+  <h4>数字</h4>
+  <p>适用于数值输入，仅允许输入数字字符。</p>
+
+  <h4>人员</h4>
+  <p>适用于记录人员姓名，如报告人、处理人、验证人。本质为文本输入。</p>
+
+  <h4>检查清单</h4>
+  <p>适用于逐项确认的场景。报告编辑时显示为可动态增减的条目列表，每项前有勾选框。</p>
+
+  <h4>附件</h4>
+  <p>适用于关联文件，如截图、日志文件等。</p>
+
+  <h4>表格</h4>
+  <p>适用于结构化数据，如变更记录表、资源清单等。</p>
+</div>
+
+<!-- 第10章 -->
+<div class="chapter" id="ch10">
+  <h2><span class="ch-num">10</span> 快捷键</h2>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>快捷键</th><th>功能</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>保存当前报告</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>新建报告</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>E</kbd></td><td>导出当前报告</td></tr>
+      <tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>预览当前报告</td></tr>
+      <tr><td><kbd>Alt</kbd> + <kbd>←</kbd></td><td>返回上一页</td></tr>
+      <tr><td><kbd>F11</kbd></td><td>切换全屏模式</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 第11章 -->
+<div class="chapter" id="ch11">
+  <h2><span class="ch-num">11</span> 数据存储与备份</h2>
+
+  <h3>数据目录</h3>
+  <p>所有用户数据保存在以下目录：</p>
+  <p style="font-family: 'Cascadia Code', Consolas, monospace; background: var(--surface); padding: 12px 16px; border-radius: 6px; font-size: 13px; word-break: break-all;">
+    C:\Users\&lt;用户名&gt;\AppData\Roaming\reportForge\ReportForge\
+  </p>
+
+  <h3>目录结构</h3>
+  <table class="data-table">
+    <thead>
+      <tr><th>目录</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>templates/</code></td><td>模板定义文件（JSON格式）</td></tr>
+      <tr><td><code>reports/</code></td><td>报告数据文件（JSON格式）</td></tr>
+      <tr><td><code>exports/</code></td><td>导出的PDF/Word/HTML文件</td></tr>
+    </tbody>
+  </table>
+
+  <h3>备份数据</h3>
+  <ol class="steps">
+    <li>打开应用，进入<strong>"设置"</strong>页面</li>
+    <li>查看数据存储路径</li>
+    <li>点击<strong>"打开"</strong>按钮，在文件管理器中打开数据目录</li>
+    <li>将整个 <code>ReportForge</code> 文件夹复制到安全位置（如U盘、网盘）</li>
+  </ol>
+
+  <h3>恢复数据</h3>
+  <p>将备份的 <code>ReportForge</code> 文件夹内容复制回数据目录即可。覆盖前建议先关闭应用。</p>
+
+  <div class="tip tip-info">
+    <span class="tip-icon">ℹ️</span>
+    <div>模板和报告均为 JSON 格式文本文件，可直接用文本编辑器查看内容。不建议手动修改，可能导致数据损坏。</div>
+  </div>
+</div>
+
+<!-- 第12章 -->
+<div class="chapter" id="ch12">
+  <h2><span class="ch-num">12</span> 常见问题</h2>
+
+  <h3>安装时提示"未识别的应用"</h3>
+  <p>Windows SmartScreen 对未签名应用的提示。点击<strong>"更多信息"</strong> → <strong>"仍要运行"</strong>即可正常安装。应用不含任何恶意代码。</p>
+
+  <h3>导出Word时提示失败</h3>
+  <p>Word导出需要 <code>docx</code> 库支持。如果导出失败，请确认应用为完整安装版本。导出的 <code>.docx</code> 文件可用 Microsoft Word、WPS Office 等软件打开。</p>
+
+  <h3>如何删除预置模板？</h3>
+  <p>预置模板可以像自定义模板一样删除。在模板管理页点击对应模板的<strong>"删除"</strong>按钮。如需恢复，可在模板设计器中重新创建。</p>
+
+  <h3>报告数据丢失了怎么办？</h3>
+  <p>检查数据目录中的文件是否还在。如果文件存在但应用中不显示，可能是JSON文件格式损坏，可用文本编辑器检查并修复。建议定期备份数据目录。</p>
+
+  <h3>如何修改已完成的报告？</h3>
+  <p>在首页"最近报告"或通过报告列表找到该报告，点击<strong>"编辑"</strong>即可继续修改。报告状态为"已完成"仍可编辑。</p>
+
+  <h3>可以多人协作吗？</h3>
+  <p>当前版本为单机版，数据存储在本地，不支持多人同时编辑。如需共享报告，建议导出为 PDF 或 Word 后通过邮件/即时通讯分发。</p>
+
+  <h3>如何卸载？</h3>
+  <p>在 Windows 设置 → 应用 中找到 ReportForge，点击卸载即可。用户数据不会被自动删除，如需彻底清除请手动删除数据目录。</p>
+</div>
+
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+  <p>ReportForge v1.0.0 &nbsp;|&nbsp; 问题处理报告生成器</p>
+  <p style="margin-top: 6px;">基于 Electron + React + TypeScript 构建</p>
+</div>
+
+</body>
+</html>

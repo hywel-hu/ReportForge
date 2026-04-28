@@ -1,0 +1,66 @@
+{
+  "id": "preset-service-ticket",
+  "name": "客服工单处理报告",
+  "description": "适用于客户投诉、服务请求、售后问题等工单处理记录",
+  "icon": "🎧",
+  "category": "service",
+  "version": "1.0",
+  "sections": [
+    {
+      "id": "sec-basic",
+      "title": "工单信息",
+      "layout": "form",
+      "fields": [
+        { "id": "f-title", "type": "text", "label": "工单标题", "required": true, "layout": { "width": "full", "order": 0 }, "placeholder": "简要描述问题" },
+        { "id": "f-type", "type": "select", "label": "工单类型", "required": true, "layout": { "width": "half", "order": 1 }, "options": [{ "label": "投诉", "value": "complaint" }, { "label": "咨询", "value": "inquiry" }, { "label": "售后", "value": "after-sales" }, { "label": "建议", "value": "suggestion" }] },
+        { "id": "f-priority", "type": "select", "label": "优先级", "required": true, "layout": { "width": "half", "order": 2 }, "options": [{ "label": "紧急", "value": "urgent" }, { "label": "高", "value": "high" }, { "label": "中", "value": "medium" }, { "label": "低", "value": "low" }] },
+        { "id": "f-channel", "type": "select", "label": "来源渠道", "required": false, "layout": { "width": "half", "order": 3 }, "options": [{ "label": "电话", "value": "phone" }, { "label": "邮件", "value": "email" }, { "label": "在线客服", "value": "chat" }, { "label": "社交媒体", "value": "social" }] },
+        { "id": "f-create-time", "type": "datetime", "label": "创建时间", "required": true, "layout": { "width": "half", "order": 4 } }
+      ]
+    },
+    {
+      "id": "sec-customer",
+      "title": "客户信息",
+      "layout": "form",
+      "fields": [
+        { "id": "f-customer-name", "type": "text", "label": "客户姓名", "required": true, "layout": { "width": "half", "order": 0 } },
+        { "id": "f-customer-contact", "type": "text", "label": "联系方式", "required": true, "layout": { "width": "half", "order": 1 } },
+        { "id": "f-customer-id", "type": "text", "label": "客户ID/订单号", "required": false, "layout": { "width": "half", "order": 2 } },
+        { "id": "f-customer-level", "type": "select", "label": "客户等级", "required": false, "layout": { "width": "half", "order": 3 }, "options": [{ "label": "VIP", "value": "vip" }, { "label": "普通", "value": "normal" }, { "label": "新客户", "value": "new" }] }
+      ]
+    },
+    {
+      "id": "sec-detail",
+      "title": "问题详情",
+      "layout": "wizard",
+      "fields": [
+        { "id": "f-description", "type": "richtext", "label": "问题描述", "required": true, "layout": { "width": "full", "order": 0 }, "placeholder": "客户反馈的详细问题" },
+        { "id": "f-expectation", "type": "richtext", "label": "客户期望", "required": false, "layout": { "width": "full", "order": 1 }, "placeholder": "客户希望如何解决" }
+      ]
+    },
+    {
+      "id": "sec-handling",
+      "title": "处理记录",
+      "layout": "wizard",
+      "fields": [
+        { "id": "f-handler", "type": "person", "label": "处理人", "required": true, "layout": { "width": "half", "order": 0 } },
+        { "id": "f-handle-time", "type": "datetime", "label": "处理时间", "required": true, "layout": { "width": "half", "order": 1 } },
+        { "id": "f-process", "type": "richtext", "label": "处理过程", "required": true, "layout": { "width": "full", "order": 2 }, "placeholder": "详细记录处理步骤和沟通内容" },
+        { "id": "f-solution", "type": "richtext", "label": "解决方案", "required": true, "layout": { "width": "full", "order": 3 } }
+      ]
+    },
+    {
+      "id": "sec-result",
+      "title": "处理结果",
+      "layout": "form",
+      "fields": [
+        { "id": "f-result", "type": "select", "label": "处理结果", "required": true, "layout": { "width": "half", "order": 0 }, "options": [{ "label": "已解决-客户满意", "value": "resolved-satisfied" }, { "label": "已解决-客户不满意", "value": "resolved-unsatisfied" }, { "label": "部分解决", "value": "partial" }, { "label": "未解决-需升级", "value": "escalated" }] },
+        { "id": "f-follow-up", "type": "select", "label": "是否需要跟进", "required": false, "layout": { "width": "half", "order": 1 }, "options": [{ "label": "需要跟进", "value": "yes" }, { "label": "无需跟进", "value": "no" }] },
+        { "id": "f-satisfaction", "type": "select", "label": "客户满意度", "required": false, "layout": { "width": "half", "order": 2 }, "options": [{ "label": "非常满意", "value": "5" }, { "label": "满意", "value": "4" }, { "label": "一般", "value": "3" }, { "label": "不满意", "value": "2" }, { "label": "非常不满意", "value": "1" }] },
+        { "id": "f-note", "type": "textarea", "label": "备注", "required": false, "layout": { "width": "full", "order": 3 } }
+      ]
+    }
+  ],
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

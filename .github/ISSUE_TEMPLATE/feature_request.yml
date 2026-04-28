@@ -1,0 +1,30 @@
+name: Feature Request
+description: 为 ReportForge 建议新功能
+labels: [feature]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题 / 动机
+      description: 这个功能解决什么问题？
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 建议方案
+      description: 你希望这个功能如何工作？
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考虑过的替代方案
+      description: 你还考虑过哪些其他方案？
+  - type: checkboxes
+    id: ai-iterate-consent
+    attributes:
+      label: AI 自动实现
+      description: 勾选此项允许 AI 自动迭代系统尝试实现此功能
+      options:
+        - label: 允许 AI 尝试自动实现（将添加 'ai-iterate' 标签）
