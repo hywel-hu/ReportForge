@@ -506,6 +506,10 @@ function FieldConfigPanel({
 }) {
   const [newOptionLabel, setNewOptionLabel] = useState('');
 
+  useEffect(() => {
+    setNewOptionLabel('');
+  }, [field.id]);
+
   const addOption = () => {
     if (!newOptionLabel.trim()) return;
     const options = [...(field.options || []), { label: newOptionLabel, value: newOptionLabel.toLowerCase().replace(/\s+/g, '_') }];
