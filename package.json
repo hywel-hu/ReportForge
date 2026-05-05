@@ -45,7 +45,7 @@
     "marked": "^18.0.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5",
-    "zustand": "^5.0.12"
+    "zustand": "^5.0.13"
   },
   "build": {
     "appId": "com.reportforge.app",
